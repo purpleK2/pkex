@@ -1,5 +1,5 @@
 # pkeX specification
-## Revision 0.2 (December 2026)
+## Revision 0.3 (December 2026)
 The **p**urple**k**2 **eX**tensions (pkeX, *pee-kex*) system is an interface designed to let the purplek2 kernel load modules and manage their relations between them.
 
 # Goal
