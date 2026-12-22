@@ -1,0 +1,29 @@
+DD/MM/YYYY - Main author (add alt name in brackets) (& other authors, optional)
+  ** Revision M.m **
+
+  Notable changes from [last revision]:
+  - Remove feature
+  - New stuff
+
+22/12/2026 - Omar (RepubblicaTech)
+  ** Revision 0.3 **
+
+  Notable changes from 0.2:
+  - Add function imports (updates the specification doc)
+  - Remove module type field from header
+  - Move "name offset" field to "type" field and add 8 bits of padding
+  - Fix typos in specification (see diff from 0.2)
+
+21/12/2026 - Omar (RepubblicaTech)
+
+  ** Revision 0.2 **
+
+  Notable changes from 0.1:
+  - Reworked the concept
+  - Removed the "features" field from the header
+  - Drivers must include ELF symbol exports
+
+13/11/2026 - Omar (RepubblicaTech)
+
+  ** Revision 0.1 **
+  Initial release.
