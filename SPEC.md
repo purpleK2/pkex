@@ -52,3 +52,20 @@ This table tells which other modules this one depends on. It's made of 8-bit ent
 There can be no dependencies, in which case the table only contains the null entry.
 
 ![pkeX dependency entry](res/pkex.dtab.png)
+
+# pkeX symbols
+
+## Exports
+
+This interface considers the use case of modules calling other modules' public functions.
+Not all functions from a module are public.
+The function names to be made available to other modules must be added to an ELF section named `.pkexport`.
+You can use the `PKXPORT` macro available in `include/pkex.h` as follows:
+> code for module `foo.pkx`
+```c
+int foo(char* bar);
+PKXPORT(foo);
+```
+### `.pkxport` section
+This ELF section contains null-terminated strings referring to the functions other modules can use.
+
