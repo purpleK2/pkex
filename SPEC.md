@@ -69,3 +69,16 @@ PKXPORT(foo);
 ### `.pkxport` section
 This ELF section contains null-terminated strings referring to the functions other modules can use.
 
+## Imports
+Exporting symbols implies there will be other modules that should call them. The `extern` declaration of the function must be included.
+
+> code for module `bar.pkex`
+```c
+extern int foo(char* bar);
+PKIMPORT("foo", foo);       // import from module foo function foo(bar)
+```
+
+### `.pkimport` section
+This ELF section contains null-terminated strings, which tell the name of the module and the name of the function needed to be imported, separated by a comma (from the example above, `foo,foo`).
+
+Through this import, a dependency relation is established. Module `bar` now requires `foo` to be loaded first.

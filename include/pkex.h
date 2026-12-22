@@ -15,6 +15,7 @@
 #define PKX_NULL   0
 
 #define PKXPORT(s) static const char[] __attribute__((used, section(".pkexport"), aligned(8))  __sym_##s = #s
+#define PKIMPORT(m, s) static const char[] __attribute__((used, section(".pkimport")), aligned(8)) __imp_##s = m "," #s
 
 struct pkex_header {
     char magic[4];
