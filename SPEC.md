@@ -32,8 +32,8 @@ The header contains the basic information about the module needed by the manager
 
 - **Magic**: a signature for the module format. This MUST be equal to the string `PEXT`. If not, this is an invalid file.
 - **Version**: Identifies the pkeX specification version compatibility. Higher 8 bits identify the major version, lower 8 for the minor.
-- **Type**: Identifies the module type. See below for a table of supported file types.
 - **Name**: This is an offset into the String table (see [String Table](#)) that tells the name of this driver.
+- 8 bits of padding.
 - **String Table Offset**: Offset into the file for the String table (see [String Table](#string-table) below). Not to be confused with ELF's string table.
 - **Dependencies Table Offset**: Offset into the file for the Dependencies table (see [Dependencies Table](#) below).
 - **ELF Offset**: Offset into the file for the start of the ELF file to be executed. The interface must use the ELF header to check the target architecture of the module (i.e. rely on the kernel's ELF loader)
@@ -48,7 +48,7 @@ The string table is a 16-bit aligned section, at least 16 bits large. It starts 
 
 ## Dependency Table
 
-This table tells on which other modules this one depends on. It's made of 8-bit entries, each giving an offset into the string table for the name of the required module. The table is terminated with an entry of value 0. In the case of dependencies being present, eventual references to those addresses must be calculated on relocation.
+This table tells which other modules this one depends on. It's made of 8-bit entries, each giving an offset into the string table for the name of the required module. The table is terminated with an entry of value 0. In the case of dependencies being present, eventual function calls to those modules must be considered on relocation.
 There can be no dependencies, in which case the table only contains the null entry.
 
 ![pkeX dependency entry](res/pkex.dtab.png)

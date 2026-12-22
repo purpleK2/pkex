@@ -9,8 +9,8 @@ scale_interval = 8;
 24-31: "T"
 32-39: Version Major
 40-47: Version Minor
-48-55: Type
-56-63: Name Offset
+48-55: Name Offset
+56-63: Padding
 80-95: String Table Offset
 96-111: Dependencies Table Offset
 112-143: ELF Offset

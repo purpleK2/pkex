@@ -19,8 +19,8 @@
 struct pkex_header {
     char magic[4];
     uint16_t version;
-    uint8_t type;
     uint8_t name_offs;
+    uint8_t padding;
 
     uint16_t stroffs;   /* String table offset */
     uint16_t doffs;     /* Dependencies table offset */
