@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 /* Current version identifier */
-#define PKEX_VER    0x02   // 00000000 00000010
+#define PKEX_VER    0x03   // 00000000 00000011
 
 #define PKEX_MAGIC  "PEXT"
 
