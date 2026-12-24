@@ -24,6 +24,26 @@ It is also responsible for managing any module's dependencies: avoiding unloadin
 
 The manager is responsible for finding, through the dependency list, which modules should be loaded too to satisfy the dependencies.
 
+### Module load/unload
+
+The manager, after loading the ELF in memory, calls the module entry function, which must be named `enter_module`. This function, ideally, uses known kernel interfaces to, for example, add new devices, add exception handlers, etc.
+
+The module's ELF must have available a function to undo all changes it has applied, eg. unregister handlers, remove devices, etc. through the `exit_module` function.
+
+```c
+void enter_module() {
+    // loading procedure
+}
+
+// internal/public functions
+
+void exit_module() {
+    // unloading procedure
+}
+```
+
+The module manager must garantee that these two functions are available before starting the module loading procedure. If they are not present/found, the manager must not load the module.
+
 # pkeX file format
 A pkeX file, excluding the ELF-related header and data, is composed of a fixed-size header a variable length section, split into two tables.
 
